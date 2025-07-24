@@ -294,56 +294,56 @@ export default {
       form.icon = '';
     };
 
-    // const submit = () => {
-    //   router.post('/admin/categories', form, {
-    //     onSuccess: () => {
-    //       Swal.fire({
-    //         title: 'Success!',
-    //         text: 'Kategori berhasil ditambahkan.',
-    //         icon: 'success',
-    //         confirmButtonText: 'OK',
-    //       });
-    //       form.name = '';
-    //       form.icon = '';
-    //       showIconPicker.value = false;
-    //       iconSearch.value = '';
-    //     },
-    //   });
-    // };
-
     const submit = () => {
-  // Assuming you have a condition to check if the user is on a demo account
-  const isDemoAccount = true; // Replace with your actual condition to check demo account status
+      router.post('/admin/categories', form, {
+        onSuccess: () => {
+          Swal.fire({
+            title: 'Success!',
+            text: 'Kategori berhasil ditambahkan.',
+            icon: 'success',
+            confirmButtonText: 'OK',
+          });
+          form.name = '';
+          form.icon = '';
+          showIconPicker.value = false;
+          iconSearch.value = '';
+        },
+      });
+    };
 
-  if (isDemoAccount) {
-    Swal.fire({
-      title: 'Akun Demo',
-      text: 'Anda tidak dapat membuat kategori di akun demo.',
-      icon: 'warning',
-      confirmButtonText: 'OK',
-      toast: true,
-      position: 'top-end',
-      showConfirmButton: false,
-      timer: 3000
-    });
-  } else {
-    // Proceed with category creation if not a demo account
-    router.post('/admin/categories', form, {
-      onSuccess: () => {
-        Swal.fire({
-          title: 'Success!',
-          text: 'Kategori berhasil ditambahkan.',
-          icon: 'success',
-          confirmButtonText: 'OK',
-        });
-        form.name = '';
-        form.icon = '';
-        showIconPicker.value = false;
-        iconSearch.value = '';
-      },
-    });
-  }
-};
+//     const submit = () => {
+//   // Assuming you have a condition to check if the user is on a demo account
+//   const isDemoAccount = true; // Replace with your actual condition to check demo account status
+
+//   if (isDemoAccount) {
+//     Swal.fire({
+//       title: 'Akun Demo',
+//       text: 'Anda tidak dapat membuat kategori di akun demo.',
+//       icon: 'warning',
+//       confirmButtonText: 'OK',
+//       toast: true,
+//       position: 'top-end',
+//       showConfirmButton: false,
+//       timer: 3000
+//     });
+//   } else {
+//     // Proceed with category creation if not a demo account
+//     router.post('/admin/categories', form, {
+//       onSuccess: () => {
+//         Swal.fire({
+//           title: 'Success!',
+//           text: 'Kategori berhasil ditambahkan.',
+//           icon: 'success',
+//           confirmButtonText: 'OK',
+//         });
+//         form.name = '';
+//         form.icon = '';
+//         showIconPicker.value = false;
+//         iconSearch.value = '';
+//       },
+//     });
+//   }
+// };
 
 
     return {

@@ -127,73 +127,73 @@ export default {
   setup() {
     const { formatCurrency } = useCurrency();
 
-    // const destroy = (id) => {
-    //   Swal.fire({
-    //     title: 'Apakah Anda yakin?',
-    //     text: 'Anda tidak akan dapat mengembalikan ini!',
-    //     icon: 'warning',
-    //     showCancelButton: true,
-    //     confirmButtonColor: '#3085d6',
-    //     cancelButtonColor: '#d33',
-    //     confirmButtonText: 'Ya, hapus!',
-    //   }).then((result) => {
-    //     if (result.isConfirmed) {
-    //       router.delete(`/admin/courses/${id}`, {
-    //         onSuccess: () => {
-    //           Swal.fire({
-    //             title: 'Deleted!',
-    //             text: 'Kursus berhasil dihapus.',
-    //             icon: 'success',
-    //             timer: 2000,
-    //             showConfirmButton: false,
-    //           });
-    //         },
-    //       });
-    //     }
-    //   });
-    // };
-
     const destroy = (id) => {
-  // Assuming you have a condition to check if the user is on a demo account
-  const isDemoAccount = true; // Replace with your actual condition to check demo account status
+      Swal.fire({
+        title: 'Apakah Anda yakin?',
+        text: 'Anda tidak akan dapat mengembalikan ini!',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Ya, hapus!',
+      }).then((result) => {
+        if (result.isConfirmed) {
+          router.delete(`/admin/courses/${id}`, {
+            onSuccess: () => {
+              Swal.fire({
+                title: 'Deleted!',
+                text: 'Kursus berhasil dihapus.',
+                icon: 'success',
+                timer: 2000,
+                showConfirmButton: false,
+              });
+            },
+          });
+        }
+      });
+    };
 
-  if (isDemoAccount) {
-    Swal.fire({
-      title: 'Akun Demo',
-      text: 'Anda tidak dapat menghapus kursus di akun demo.',
-      icon: 'warning',
-      confirmButtonText: 'OK',
-      toast: true,
-      position: 'top-end',
-      showConfirmButton: false,
-      timer: 3000
-    });
-  } else {
-    Swal.fire({
-      title: 'Apakah Anda yakin?',
-      text: 'Anda tidak akan dapat mengembalikan ini!',
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
-      confirmButtonText: 'Ya, hapus!',
-    }).then((result) => {
-      if (result.isConfirmed) {
-        router.delete(`/admin/courses/${id}`, {
-          onSuccess: () => {
-            Swal.fire({
-              title: 'Deleted!',
-              text: 'Kursus berhasil dihapus.',
-              icon: 'success',
-              timer: 2000,
-              showConfirmButton: false,
-            });
-          },
-        });
-      }
-    });
-  }
-};
+//     const destroy = (id) => {
+//   // Assuming you have a condition to check if the user is on a demo account
+//   const isDemoAccount = true; // Replace with your actual condition to check demo account status
+
+//   if (isDemoAccount) {
+//     Swal.fire({
+//       title: 'Akun Demo',
+//       text: 'Anda tidak dapat menghapus kursus di akun demo.',
+//       icon: 'warning',
+//       confirmButtonText: 'OK',
+//       toast: true,
+//       position: 'top-end',
+//       showConfirmButton: false,
+//       timer: 3000
+//     });
+//   } else {
+//     Swal.fire({
+//       title: 'Apakah Anda yakin?',
+//       text: 'Anda tidak akan dapat mengembalikan ini!',
+//       icon: 'warning',
+//       showCancelButton: true,
+//       confirmButtonColor: '#3085d6',
+//       cancelButtonColor: '#d33',
+//       confirmButtonText: 'Ya, hapus!',
+//     }).then((result) => {
+//       if (result.isConfirmed) {
+//         router.delete(`/admin/courses/${id}`, {
+//           onSuccess: () => {
+//             Swal.fire({
+//               title: 'Deleted!',
+//               text: 'Kursus berhasil dihapus.',
+//               icon: 'success',
+//               timer: 2000,
+//               showConfirmButton: false,
+//             });
+//           },
+//         });
+//       }
+//     });
+//   }
+// };
 
 
     return {

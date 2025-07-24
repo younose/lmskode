@@ -295,48 +295,48 @@ export default {
       form.icon = '';
     };
 
-    // const submit = () => {
-    //   router.put(`/admin/categories/${props.category.id}`, form, {
-    //     onSuccess: () => {
-    //       Swal.fire({
-    //         title: 'Success!',
-    //         text: 'Kategori berhasil diperbarui.',
-    //         icon: 'success',
-    //         confirmButtonText: 'OK',
-    //       });
-    //     },
-    //   });
-    // };
-
     const submit = () => {
-  // Assuming you have a condition to check if the user is on a demo account
-  const isDemoAccount = true; // Replace with your actual condition to check demo account status
+      router.put(`/admin/categories/${props.category.id}`, form, {
+        onSuccess: () => {
+          Swal.fire({
+            title: 'Success!',
+            text: 'Kategori berhasil diperbarui.',
+            icon: 'success',
+            confirmButtonText: 'OK',
+          });
+        },
+      });
+    };
 
-  if (isDemoAccount) {
-    Swal.fire({
-      title: 'Akun Demo',
-      text: 'Anda tidak dapat mengedit kategori di akun demo.',
-      icon: 'warning',
-      confirmButtonText: 'OK',
-      toast: true,
-      position: 'top-end',
-      showConfirmButton: false,
-      timer: 3000
-    });
-  } else {
-    // Proceed with category edit if not a demo account
-    router.put(`/admin/categories/${props.category.id}`, form, {
-      onSuccess: () => {
-        Swal.fire({
-          title: 'Success!',
-          text: 'Kategori berhasil diperbarui.',
-          icon: 'success',
-          confirmButtonText: 'OK',
-        });
-      },
-    });
-  }
-};
+//     const submit = () => {
+//   // Assuming you have a condition to check if the user is on a demo account
+//   const isDemoAccount = true; // Replace with your actual condition to check demo account status
+
+//   if (isDemoAccount) {
+//     Swal.fire({
+//       title: 'Akun Demo',
+//       text: 'Anda tidak dapat mengedit kategori di akun demo.',
+//       icon: 'warning',
+//       confirmButtonText: 'OK',
+//       toast: true,
+//       position: 'top-end',
+//       showConfirmButton: false,
+//       timer: 3000
+//     });
+//   } else {
+//     // Proceed with category edit if not a demo account
+//     router.put(`/admin/categories/${props.category.id}`, form, {
+//       onSuccess: () => {
+//         Swal.fire({
+//           title: 'Success!',
+//           text: 'Kategori berhasil diperbarui.',
+//           icon: 'success',
+//           confirmButtonText: 'OK',
+//         });
+//       },
+//     });
+//   }
+// };
 
 
     return {

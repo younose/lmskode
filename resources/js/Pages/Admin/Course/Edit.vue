@@ -217,85 +217,85 @@ export default {
       form.image = event.target.files[0];
     };
 
-    // const submit = () => {
-    //     const payload = new FormData();
-    //     payload.append('user_id', form.user_id);
-    //     payload.append('category_id', form.category_id);
-    //     payload.append('title', form.title);
-    //     payload.append('description', form.description);
-
-    //     // HANYA kirim image jika ada file baru yang dipilih
-    //     if (form.image && form.image instanceof File) {
-    //       payload.append('image', form.image);
-    //     }
-
-    //     payload.append('level', form.level);
-    //     payload.append('price', form.price);
-    //     payload.append('discount_price', form.discount_price || '');
-    //     payload.append('status', form.status);
-    //     payload.append('demo', form.demo || '');
-
-    //     payload.append('_method', 'PUT');
-
-    //     router.post(`/admin/courses/${props.course.id}`, payload, {
-    //       onSuccess: () => {
-    //         Swal.fire({
-    //           title: 'Success!',
-    //           text: 'Kursus berhasil diperbarui.',
-    //           icon: 'success',
-    //           confirmButtonText: 'OK',
-    //         });
-    //       },
-    //     });
-    //   };
-
     const submit = () => {
-  // Assuming you have a condition to check if the user is on a demo account
-  const isDemoAccount = true; // Replace with your actual condition to check demo account status
+        const payload = new FormData();
+        payload.append('user_id', form.user_id);
+        payload.append('category_id', form.category_id);
+        payload.append('title', form.title);
+        payload.append('description', form.description);
 
-  if (isDemoAccount) {
-    Swal.fire({
-      title: 'Akun Demo',
-      text: 'Anda tidak dapat mengedit kursus di akun demo.',
-      icon: 'warning',
-      confirmButtonText: 'OK',
-      toast: true,
-      position: 'top-end',
-      showConfirmButton: false,
-      timer: 3000
-    });
-  } else {
-    const payload = new FormData();
-    payload.append('user_id', form.user_id);
-    payload.append('category_id', form.category_id);
-    payload.append('title', form.title);
-    payload.append('description', form.description);
+        // HANYA kirim image jika ada file baru yang dipilih
+        if (form.image && form.image instanceof File) {
+          payload.append('image', form.image);
+        }
 
-    // Only append the image if a new file is selected
-    if (form.image && form.image instanceof File) {
-      payload.append('image', form.image);
-    }
+        payload.append('level', form.level);
+        payload.append('price', form.price);
+        payload.append('discount_price', form.discount_price || '');
+        payload.append('status', form.status);
+        payload.append('demo', form.demo || '');
 
-    payload.append('level', form.level);
-    payload.append('price', form.price);
-    payload.append('discount_price', form.discount_price || '');
-    payload.append('status', form.status);
-    payload.append('demo', form.demo || '');
+        payload.append('_method', 'PUT');
 
-    payload.append('_method', 'PUT');  // This is to simulate a PUT request for editing
-
-    router.post(`/admin/courses/${props.course.id}`, payload, {
-      onSuccess: () => {
-        Swal.fire({
-          title: 'Success!',
-          text: 'Kursus berhasil diperbarui.',
-          icon: 'success',
-          confirmButtonText: 'OK',
+        router.post(`/admin/courses/${props.course.id}`, payload, {
+          onSuccess: () => {
+            Swal.fire({
+              title: 'Success!',
+              text: 'Kursus berhasil diperbarui.',
+              icon: 'success',
+              confirmButtonText: 'OK',
+            });
+          },
         });
-      },
-    });
-  }
-};
+      };
+
+//     const submit = () => {
+//   // Assuming you have a condition to check if the user is on a demo account
+//   const isDemoAccount = true; // Replace with your actual condition to check demo account status
+
+//   if (isDemoAccount) {
+//     Swal.fire({
+//       title: 'Akun Demo',
+//       text: 'Anda tidak dapat mengedit kursus di akun demo.',
+//       icon: 'warning',
+//       confirmButtonText: 'OK',
+//       toast: true,
+//       position: 'top-end',
+//       showConfirmButton: false,
+//       timer: 3000
+//     });
+//   } else {
+//     const payload = new FormData();
+//     payload.append('user_id', form.user_id);
+//     payload.append('category_id', form.category_id);
+//     payload.append('title', form.title);
+//     payload.append('description', form.description);
+
+//     // Only append the image if a new file is selected
+//     if (form.image && form.image instanceof File) {
+//       payload.append('image', form.image);
+//     }
+
+//     payload.append('level', form.level);
+//     payload.append('price', form.price);
+//     payload.append('discount_price', form.discount_price || '');
+//     payload.append('status', form.status);
+//     payload.append('demo', form.demo || '');
+
+//     payload.append('_method', 'PUT');  // This is to simulate a PUT request for editing
+
+//     router.post(`/admin/courses/${props.course.id}`, payload, {
+//       onSuccess: () => {
+//         Swal.fire({
+//           title: 'Success!',
+//           text: 'Kursus berhasil diperbarui.',
+//           icon: 'success',
+//           confirmButtonText: 'OK',
+//         });
+//       },
+//     });
+//   }
+// };
 
 
     return {

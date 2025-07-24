@@ -107,68 +107,68 @@ export default {
             order: 0,
         });
 
-        // const submit = () => {
-        //     form.post(`/admin/courses/${props.course.id}/modules/${props.module.id}/lessons`, {
-        //         onSuccess: () => {
-        //             Swal.fire({
-        //                 title: 'Sukses!',
-        //                 text: 'Pelajaran berhasil ditambahkan.',
-        //                 icon: 'success',
-        //                 timer: 2000,
-        //                 showConfirmButton: false,
-        //             });
-        //             form.reset();
-        //         },
-        //         onError: () => {
-        //             Swal.fire({
-        //                 title: 'Error!',
-        //                 text: 'Gagal menambahkan pelajaran. Periksa input Anda.',
-        //                 icon: 'error',
-        //                 timer: 2000,
-        //                 showConfirmButton: false,
-        //             });
-        //         },
-        //     });
-        // };
         const submit = () => {
-  // Assuming you have a condition to check if the user is on a demo account
-  const isDemoAccount = true; // Replace with your actual condition to check demo account status
+            form.post(`/admin/courses/${props.course.id}/modules/${props.module.id}/lessons`, {
+                onSuccess: () => {
+                    Swal.fire({
+                        title: 'Sukses!',
+                        text: 'Pelajaran berhasil ditambahkan.',
+                        icon: 'success',
+                        timer: 2000,
+                        showConfirmButton: false,
+                    });
+                    form.reset();
+                },
+                onError: () => {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: 'Gagal menambahkan pelajaran. Periksa input Anda.',
+                        icon: 'error',
+                        timer: 2000,
+                        showConfirmButton: false,
+                    });
+                },
+            });
+        };
+//         const submit = () => {
+//   // Assuming you have a condition to check if the user is on a demo account
+//   const isDemoAccount = true; // Replace with your actual condition to check demo account status
 
-  if (isDemoAccount) {
-    Swal.fire({
-      title: 'Akun Demo',
-      text: 'Anda tidak dapat menambahkan pelajaran di akun demo.',
-      icon: 'warning',
-      confirmButtonText: 'OK',
-      toast: true,
-      position: 'top-end',
-      showConfirmButton: false,
-      timer: 3000
-    });
-  } else {
-    form.post(`/admin/courses/${props.course.id}/modules/${props.module.id}/lessons`, {
-      onSuccess: () => {
-        Swal.fire({
-          title: 'Sukses!',
-          text: 'Pelajaran berhasil ditambahkan.',
-          icon: 'success',
-          timer: 2000,
-          showConfirmButton: false,
-        });
-        form.reset();
-      },
-      onError: () => {
-        Swal.fire({
-          title: 'Error!',
-          text: 'Gagal menambahkan pelajaran. Periksa input Anda.',
-          icon: 'error',
-          timer: 2000,
-          showConfirmButton: false,
-        });
-      },
-    });
-  }
-};
+//   if (isDemoAccount) {
+//     Swal.fire({
+//       title: 'Akun Demo',
+//       text: 'Anda tidak dapat menambahkan pelajaran di akun demo.',
+//       icon: 'warning',
+//       confirmButtonText: 'OK',
+//       toast: true,
+//       position: 'top-end',
+//       showConfirmButton: false,
+//       timer: 3000
+//     });
+//   } else {
+//     form.post(`/admin/courses/${props.course.id}/modules/${props.module.id}/lessons`, {
+//       onSuccess: () => {
+//         Swal.fire({
+//           title: 'Sukses!',
+//           text: 'Pelajaran berhasil ditambahkan.',
+//           icon: 'success',
+//           timer: 2000,
+//           showConfirmButton: false,
+//         });
+//         form.reset();
+//       },
+//       onError: () => {
+//         Swal.fire({
+//           title: 'Error!',
+//           text: 'Gagal menambahkan pelajaran. Periksa input Anda.',
+//           icon: 'error',
+//           timer: 2000,
+//           showConfirmButton: false,
+//         });
+//       },
+//     });
+//   }
+// };
 
 
         const clearIrrelevantFields = () => {

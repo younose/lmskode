@@ -108,53 +108,53 @@ export default {
             order: props.lesson.order,
         });
 
-        // const submit = () => {
-        //     form.put(`/admin/courses/${props.course.id}/modules/${props.module.id}/lessons/${props.lesson.id}`, {
-        //         onSuccess: () => {
-        //             form.reset();
-        //         },
-        //     });
-        // };
-
         const submit = () => {
-  // Assuming you have a condition to check if the user is on a demo account
-  const isDemoAccount = true; // Replace with your actual condition to check demo account status
+            form.put(`/admin/courses/${props.course.id}/modules/${props.module.id}/lessons/${props.lesson.id}`, {
+                onSuccess: () => {
+                    form.reset();
+                },
+            });
+        };
 
-  if (isDemoAccount) {
-    Swal.fire({
-      title: 'Akun Demo',
-      text: 'Anda tidak dapat mengedit pelajaran di akun demo.',
-      icon: 'warning',
-      confirmButtonText: 'OK',
-      toast: true,
-      position: 'top-end',
-      showConfirmButton: false,
-      timer: 3000
-    });
-  } else {
-    form.put(`/admin/courses/${props.course.id}/modules/${props.module.id}/lessons/${props.lesson.id}`, {
-      onSuccess: () => {
-        Swal.fire({
-          title: 'Sukses!',
-          text: 'Pelajaran berhasil diperbarui.',
-          icon: 'success',
-          timer: 2000,
-          showConfirmButton: false,
-        });
-        form.reset();
-      },
-      onError: () => {
-        Swal.fire({
-          title: 'Error!',
-          text: 'Gagal memperbarui pelajaran. Periksa input Anda.',
-          icon: 'error',
-          timer: 2000,
-          showConfirmButton: false,
-        });
-      },
-    });
-  }
-};
+//         const submit = () => {
+//   // Assuming you have a condition to check if the user is on a demo account
+//   const isDemoAccount = true; // Replace with your actual condition to check demo account status
+
+//   if (isDemoAccount) {
+//     Swal.fire({
+//       title: 'Akun Demo',
+//       text: 'Anda tidak dapat mengedit pelajaran di akun demo.',
+//       icon: 'warning',
+//       confirmButtonText: 'OK',
+//       toast: true,
+//       position: 'top-end',
+//       showConfirmButton: false,
+//       timer: 3000
+//     });
+//   } else {
+//     form.put(`/admin/courses/${props.course.id}/modules/${props.module.id}/lessons/${props.lesson.id}`, {
+//       onSuccess: () => {
+//         Swal.fire({
+//           title: 'Sukses!',
+//           text: 'Pelajaran berhasil diperbarui.',
+//           icon: 'success',
+//           timer: 2000,
+//           showConfirmButton: false,
+//         });
+//         form.reset();
+//       },
+//       onError: () => {
+//         Swal.fire({
+//           title: 'Error!',
+//           text: 'Gagal memperbarui pelajaran. Periksa input Anda.',
+//           icon: 'error',
+//           timer: 2000,
+//           showConfirmButton: false,
+//         });
+//       },
+//     });
+//   }
+// };
 
 
         return { form, submit };

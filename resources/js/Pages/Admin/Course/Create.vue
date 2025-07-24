@@ -216,83 +216,83 @@ export default {
       form.image = event.target.files[0];
     };
 
-    // const submit = () => {
-    //   const payload = new FormData();
-    //   payload.append('user_id', form.user_id);
-    //   payload.append('category_id', form.category_id);
-    //   payload.append('title', form.title);
-    //   payload.append('description', form.description);
-    //   if (form.image) {
-    //     payload.append('image', form.image);
-    //   }
-    //   payload.append('level', form.level);
-    //   payload.append('price', form.price);
-    //   payload.append('discount_price', form.discount_price || '');
-    //   payload.append('status', form.status);
-    //   payload.append('demo', form.demo || '');
-
-
-    //   router.post('/admin/courses', payload, {
-    //     onSuccess: () => {
-    //       Swal.fire({
-    //         title: 'Success!',
-    //         text: 'Kursus berhasil ditambahkan.',
-    //         icon: 'success',
-    //         confirmButtonText: 'OK',
-    //       });
-    //       Object.keys(form).forEach((key) => {
-    //         form[key] = key === 'status' ? 'draft' : key === 'image' ? null : '';
-    //       });
-    //     },
-    //   });
-    // };
-
     const submit = () => {
-  // Assuming you have a condition to check if the user is on a demo account
-  const isDemoAccount = true; // Replace with your actual condition to check demo account status
+      const payload = new FormData();
+      payload.append('user_id', form.user_id);
+      payload.append('category_id', form.category_id);
+      payload.append('title', form.title);
+      payload.append('description', form.description);
+      if (form.image) {
+        payload.append('image', form.image);
+      }
+      payload.append('level', form.level);
+      payload.append('price', form.price);
+      payload.append('discount_price', form.discount_price || '');
+      payload.append('status', form.status);
+      payload.append('demo', form.demo || '');
 
-  if (isDemoAccount) {
-    Swal.fire({
-      title: 'Akun Demo',
-      text: 'Anda tidak dapat menambahkan kursus di akun demo.',
-      icon: 'warning',
-      confirmButtonText: 'OK',
-      toast: true,
-      position: 'top-end',
-      showConfirmButton: false,
-      timer: 3000
-    });
-  } else {
-    const payload = new FormData();
-    payload.append('user_id', form.user_id);
-    payload.append('category_id', form.category_id);
-    payload.append('title', form.title);
-    payload.append('description', form.description);
-    if (form.image) {
-      payload.append('image', form.image);
-    }
-    payload.append('level', form.level);
-    payload.append('price', form.price);
-    payload.append('discount_price', form.discount_price || '');
-    payload.append('status', form.status);
-    payload.append('demo', form.demo || '');
 
-    router.post('/admin/courses', payload, {
-      onSuccess: () => {
-        Swal.fire({
-          title: 'Success!',
-          text: 'Kursus berhasil ditambahkan.',
-          icon: 'success',
-          confirmButtonText: 'OK',
-        });
-        // Reset form values after successful submission
-        Object.keys(form).forEach((key) => {
-          form[key] = key === 'status' ? 'draft' : key === 'image' ? null : '';
-        });
-      },
-    });
-  }
-};
+      router.post('/admin/courses', payload, {
+        onSuccess: () => {
+          Swal.fire({
+            title: 'Success!',
+            text: 'Kursus berhasil ditambahkan.',
+            icon: 'success',
+            confirmButtonText: 'OK',
+          });
+          Object.keys(form).forEach((key) => {
+            form[key] = key === 'status' ? 'draft' : key === 'image' ? null : '';
+          });
+        },
+      });
+    };
+
+//     const submit = () => {
+//   // Assuming you have a condition to check if the user is on a demo account
+//   const isDemoAccount = true; // Replace with your actual condition to check demo account status
+
+//   if (isDemoAccount) {
+//     Swal.fire({
+//       title: 'Akun Demo',
+//       text: 'Anda tidak dapat menambahkan kursus di akun demo.',
+//       icon: 'warning',
+//       confirmButtonText: 'OK',
+//       toast: true,
+//       position: 'top-end',
+//       showConfirmButton: false,
+//       timer: 3000
+//     });
+//   } else {
+//     const payload = new FormData();
+//     payload.append('user_id', form.user_id);
+//     payload.append('category_id', form.category_id);
+//     payload.append('title', form.title);
+//     payload.append('description', form.description);
+//     if (form.image) {
+//       payload.append('image', form.image);
+//     }
+//     payload.append('level', form.level);
+//     payload.append('price', form.price);
+//     payload.append('discount_price', form.discount_price || '');
+//     payload.append('status', form.status);
+//     payload.append('demo', form.demo || '');
+
+//     router.post('/admin/courses', payload, {
+//       onSuccess: () => {
+//         Swal.fire({
+//           title: 'Success!',
+//           text: 'Kursus berhasil ditambahkan.',
+//           icon: 'success',
+//           confirmButtonText: 'OK',
+//         });
+//         // Reset form values after successful submission
+//         Object.keys(form).forEach((key) => {
+//           form[key] = key === 'status' ? 'draft' : key === 'image' ? null : '';
+//         });
+//       },
+//     });
+//   }
+// };
 
 
     return {
