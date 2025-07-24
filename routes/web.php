@@ -59,7 +59,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/cart/{id}', [CartController::class, 'destroy'])->name('cart.destroy');
 });
 
-Route::post('/midtrans/callback', [CheckoutController::class, 'callback'])->name('midtrans.callback');
+Route::post('/midtrans/callback', [CartController::class, 'callback'])->name('midtrans.callback');
+
 
 Route::get('/articles', [PostController::class, 'index'])->name('articles.index');
 Route::get('/articles/{slug}', [PostController::class, 'show'])->name('articles.show');

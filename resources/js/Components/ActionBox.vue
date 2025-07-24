@@ -49,7 +49,7 @@
                   </div>
                   <!-- Content and input -->
                   <div class="col-lg-5 text-lg-end">
-                    <a href="#" class="btn btn-outline-warning mb-0">Mulai Bergabung</a>
+                    <a href="/login" class="btn btn-outline-warning mb-0">Mulai Bergabung</a>
                   </div>
                 </div>
               </div>

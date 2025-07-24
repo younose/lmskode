@@ -51,11 +51,12 @@
                 data-bs-toggle="dropdown"
                 aria-expanded="false"
               >
-                <img
-                  class="avatar-img rounded-circle"
-                  :src="user.avatar"
-                  alt="avatar"
-                />
+               <img
+                class="avatar-img rounded-circle shadow"
+                :src="$page.props.auth.user.avatar"
+                alt="avatar"
+              />
+
               </a>
 
               <!-- Profile dropdown START -->
@@ -67,13 +68,6 @@
                 <li class="px-3">
                   <div class="d-flex align-items-center">
                     <!-- Avatar -->
-                    <div class="avatar me-3 mb-3">
-                      <img
-                        class="avatar-img rounded-circle shadow"
-                        :src="user.avatar"
-                        alt="avatar"
-                      />
-                    </div>
                     <div>
                       <Link class="h6 mt-2 mt-sm-0" href="/profile">{{
                         user.name

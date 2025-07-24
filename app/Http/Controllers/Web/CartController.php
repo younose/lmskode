@@ -9,9 +9,11 @@ use App\Models\Transaction;
 use App\Models\TransactionDetail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
 use Midtrans\Config;
+use Midtrans\Notification;
 use Midtrans\Snap;
 
 class CartController extends Controller
@@ -140,5 +142,90 @@ class CartController extends Controller
         } catch (\Exception $e) {
             return redirect()->route('cart.index')->with('error', 'Gagal melakukan checkout: ' . $e->getMessage());
         }
+    }
+
+
+    public function callback(Request $request)
+    {
+        try {
+            // Buat instance notification Midtrans
+            $notification = new Notification();
+
+            // Ambil data dari notification
+            $orderId = $notification->order_id;
+            $transactionStatus = $notification->transaction_status;
+            $paymentType = $notification->payment_type;
+            $fraudStatus = $notification->fraud_status ?? null;
+
+            // Log untuk debugging (opsional)
+            Log::info('Midtrans Callback', [
+                'order_id' => $orderId,
+                'transaction_status' => $transactionStatus,
+                'payment_type' => $paymentType,
+                'fraud_status' => $fraudStatus
+            ]);
+
+            // Cari transaksi berdasarkan invoice
+            $transaction = Transaction::where('invoice', $orderId)->first();
+
+            if (!$transaction) {
+                Log::error('Transaction not found for order_id: ' . $orderId);
+                return response()->json(['status' => 'error', 'message' => 'Transaction not found'], 404);
+            }
+
+            // Handle berbagai status pembayaran
+            if ($transactionStatus == 'capture') {
+                if ($paymentType == 'credit_card') {
+                    if ($fraudStatus == 'challenge') {
+                        // Set status transaksi menjadi pending jika ada challenge
+                        $this->updateTransactionStatus($transaction, 'pending');
+                    } else {
+                        // Set status transaksi menjadi success jika tidak ada fraud
+                        $this->updateTransactionStatus($transaction, 'success');
+                    }
+                }
+            } elseif ($transactionStatus == 'settlement') {
+                // Pembayaran berhasil (untuk bank transfer, e-wallet, dll)
+                $this->updateTransactionStatus($transaction, 'success');
+            } elseif ($transactionStatus == 'pending') {
+                // Pembayaran pending (menunggu)
+                $this->updateTransactionStatus($transaction, 'pending');
+            } elseif ($transactionStatus == 'deny') {
+                // Pembayaran ditolak
+                $this->updateTransactionStatus($transaction, 'failed');
+            } elseif ($transactionStatus == 'expire') {
+                // Pembayaran kadaluarsa
+                $this->updateTransactionStatus($transaction, 'expired');
+            } elseif ($transactionStatus == 'cancel') {
+                // Pembayaran dibatalkan
+                $this->updateTransactionStatus($transaction, 'failed');
+            }
+
+            return response()->json(['status' => 'success'], 200);
+        } catch (\Exception $e) {
+            Log::error('Midtrans Callback Error: ' . $e->getMessage());
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Update status transaksi
+     */
+    private function updateTransactionStatus($transaction, $status)
+    {
+        $transaction->status = $status;
+
+        // Jika pembayaran berhasil, set paid_at
+        if ($status == 'success') {
+            $transaction->paid_at = now();
+        }
+
+        $transaction->save();
+
+        Log::info('Transaction status updated', [
+            'invoice' => $transaction->invoice,
+            'status' => $status,
+            'user_id' => $transaction->user_id
+        ]);
     }
 }
