@@ -10,4 +10,4 @@ Route::get('/user', function (Request $request) {
 
 
 
-Route::post('/midtrans/callback', [CartController::class, 'callback'])->name('midtrans.callback');
+Route::post('midtrans/callback', [CartController::class, 'callback']);

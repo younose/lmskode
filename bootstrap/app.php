@@ -21,9 +21,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
         ]);
 
-        $middleware->validateCsrfTokens(except: [
-            'midtrans/callback',
-        ]);
+        // $middleware->validateCsrfTokens(except: [
+        //     'midtrans/callback',
+        // ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
