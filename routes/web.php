@@ -12,17 +12,25 @@ use App\Http\Controllers\Web\CheckoutController;
 use App\Http\Controllers\Web\CourseController;
 use App\Http\Controllers\Web\PostController;
 use Illuminate\Support\Facades\Route;
+
 use Inertia\Inertia;
 
 Route::get('/', [App\Http\Controllers\Web\HomepageController::class, 'index'])->name('homepage');
 
 Route::prefix('admin')->group(function () {
+
+    //middleware "auth"
     Route::group(['middleware' => ['auth', 'role:admin']], function () {
+
+        //route dashboard
         Route::get('/dashboard', App\Http\Controllers\Admin\DashboardController::class)->name('admin.dashboard');
+        //route category
         Route::resource('/categories', App\Http\Controllers\Admin\CategoryController::class);
         Route::resource('/courses', App\Http\Controllers\Admin\CourseController::class)->names('admin.courses');
+        //tags
         Route::resource('/tags', App\Http\Controllers\Admin\TagController::class)->names('admin.tags');
         Route::resource('/posts', App\Http\Controllers\Admin\PostController::class)->names('admin.posts');
+
         Route::get('/profile', [AdminProfileController::class, 'index'])->name('admin.profile.index');
         Route::put('/profile', [AdminProfileController::class, 'update'])->name('admin.profile.update');
 
@@ -43,7 +51,6 @@ Route::prefix('admin')->group(function () {
                 Route::delete('/lessons/{lesson}', [LessonController::class, 'destroy'])->name('admin.courses.modules.lessons.destroy');
             });
         });
-
         Route::get('/transactions', [AdminTransactionController::class, 'index'])->name('admin.transactions.index');
         Route::get('/transactions/{invoice}', [AdminTransactionController::class, 'show'])->name('admin.transactions.show');
         Route::get('/users', [UserController::class, 'index'])->name('admin.users.index');
@@ -51,20 +58,26 @@ Route::prefix('admin')->group(function () {
 });
 
 Route::get('/courses/{slug}', [CourseController::class, 'show'])->name('course.detail');
+
 Route::post('/courses/{slug}/review', [CourseController::class, 'storeReview'])->name('course.review.store');
 
 Route::middleware('auth')->group(function () {
+    // Route cart item
     Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
     Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
-    Route::delete('/cart/{id}', [CartController::class, 'destroy'])->name('cart.destroy');
+    Route::delete('/cart/{id}', [CartController::class, 'destroy'])->name('cart.destroy');  // Hilangkan \d+ sementara untuk debug
+
+    // Route::get('/checkout', [CartController::class, 'index'])->name('checkout');
+    Route::post('/checkout', [CartController::class, 'checkout'])->name('checkout.create');
 });
 
-Route::post('/midtrans/callback', [CartController::class, 'callback'])->name('midtrans.callback');
+// Rute callback tanpa CSRF karena diakses oleh Midtrans
+Route::post('/midtrans/callback', [CheckoutController::class, 'callback'])->name('midtrans.callback');
+Route::get('/posts', [PostController::class, 'index'])->name('post.index');
 
-
-Route::get('/articles', [PostController::class, 'index'])->name('articles.index');
 Route::get('/articles/{slug}', [PostController::class, 'show'])->name('articles.show');
-Route::get('/articles/tags/{slug}', [PostController::class, 'byTag'])->name('post.byTag');
+
+
 
 Route::middleware(['auth'])->prefix('member')->group(function () {
     Route::get('/dashboard', [App\Http\Controllers\Member\DashboardController::class, 'index'])->name('member.dashboard');
