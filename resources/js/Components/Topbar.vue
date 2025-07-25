@@ -6,7 +6,7 @@
         <div class="d-flex align-items-center d-xl-none">
           <Link class="navbar-brand" href="/">
              <img
-            class=" navbar-brand-item"
+               class="navbar-brand-item w-25 w-md-25"
             src="/assets/logo/educlas.png"
             alt="logo"
           />
