@@ -18,11 +18,17 @@ class CourseController extends Controller
 
         $courses = Course::query()
             ->where('status', 'published')
-            ->whereHas(
-                'details.transaction',
-                fn($q) =>
-                $q->where('user_id', $user->id)
-                    ->where('status', 'success')
+            ->when(
+                !$user, // Jika tidak ada user yang login, tampilkan semua kursus gratis saja
+                fn($query) => $query->whereHas('modules.lessons', fn($query) => $query->where('is_free', true))
+            )
+            ->when(
+                $user, // Jika ada user yang login, tampilkan semua kursus yang telah dibeli oleh user
+                fn($query) =>
+                $query->whereHas(
+                    'details.transaction',
+                    fn($q) => $q->where('user_id', $user->id)->where('status', 'success')
+                )
             )
             ->with([
                 'modules.lessons:id,module_id,order'
@@ -38,16 +44,14 @@ class CourseController extends Controller
         ]);
     }
 
+
     public function show(Course $course, $lessonId, Request $request)
     {
         $user = Auth::user();
+        $userId = $user ? $user->id : null; // Handle jika user guest
 
-        if (!$this->userHasAccess($user->id, $course)) {
-            abort(403, 'Anda belum membeli kursus ini.');
-        }
-
+        // Load course dengan module dan lessons (lakukan ini dulu agar bisa cek per lesson)
         $course->load([
-            // ⚠️ Hapus orderBy('order') dari modules
             'modules.lessons' => fn($q) =>
             $q->orderBy('order')
                 ->select([
@@ -62,25 +66,33 @@ class CourseController extends Controller
                 ])
         ]);
 
-        // ✅ Urutkan modules manual jika perlu, berdasarkan created_at misalnya
+        // Urutkan modul berdasarkan created_at
         $course->modules = $course->modules->sortBy('created_at')->values();
-
-        // Tetap flatMap untuk ambil semua lessons
         $allLessons = $course->modules->flatMap->lessons;
 
+        // Ambil pelajaran yang dipilih
         $selectedLesson = $allLessons->firstWhere('id', $lessonId);
 
         if (!$selectedLesson && $allLessons->isNotEmpty()) {
             return redirect()->route('member.courses.show', [$course->slug, $allLessons->first()->id]);
         }
 
-        $progress = Progres::where('user_id', $user->id)
-            ->whereIn('lesson_id', $allLessons->pluck('id'))
-            ->pluck('is_completed', 'lesson_id');
+        // Cek akses untuk lesson ini
+        $hasAccessToCourse = $userId ? $this->userHasAccess($userId, $course) : false;
+        $isLessonFree = $selectedLesson ? $selectedLesson->is_free : false;
+        $lessonUnavailable = !$isLessonFree && !$hasAccessToCourse; // Flag baru untuk frontend
 
-        return Inertia::render('Member/Courses/Show', [
-            'course' => $course->only(['id', 'title', 'slug', 'modules']),
-            'selectedLesson' => $selectedLesson?->only([
+        // Jika unavailable, jangan pass konten sensitif (content/video_url)
+        if ($lessonUnavailable) {
+            $selectedLessonData = $selectedLesson ? $selectedLesson->only([
+                'id',
+                'title',
+                'type',
+                'is_free',
+                'order'
+            ]) : null; // Hanya info dasar, tanpa content/video
+        } else {
+            $selectedLessonData = $selectedLesson ? $selectedLesson->only([
                 'id',
                 'title',
                 'type',
@@ -88,11 +100,30 @@ class CourseController extends Controller
                 'video_url',
                 'is_free',
                 'order'
-            ]),
+            ]) : null;
+        }
+
+        // Ambil progress user (hanya jika user login)
+        $progress = $userId ? Progres::where('user_id', $userId)
+            ->whereIn('lesson_id', $allLessons->pluck('id'))
+            ->pluck('is_completed', 'lesson_id') : [];
+
+        return Inertia::render('Member/Courses/Show', [
+            'course' => $course->only(['id', 'title', 'slug', 'modules']),
+            'selectedLesson' => $selectedLessonData,
             'progress' => $progress,
             'lessonId' => $lessonId,
+            'lessonUnavailable' => $lessonUnavailable, // Pass flag ini ke props
+            'hasAccessToCourse' => $hasAccessToCourse,
         ]);
     }
+    // Fungsi untuk cek apakah lesson gratis
+    private function isLessonFree(Course $course, $lessonId)
+    {
+        $lesson = $course->modules->flatMap->lessons->firstWhere('id', $lessonId);
+        return $lesson ? $lesson->is_free : false;
+    }
+
 
 
     public function markLessonComplete(Request $request, Course $course, $lessonId)

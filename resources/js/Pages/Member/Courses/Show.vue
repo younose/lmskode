@@ -34,7 +34,8 @@
                   >
                     <span>{{ lesson.title }}</span>
                     <div>
-                      <span v-if="lesson.is_free" class="badge bg-success me-2">Gratis</span>
+                      <span v-if="lesson.is_free && !hasAccessToCourse" class="badge bg-success me-2">Gratis</span>
+                      <span v-else-if="!lesson.is_free && !hasAccessToCourse" class="badge bg-warning me-2">Premium</span>
                       <span v-if="progress[lesson.id]" class="badge bg-primary">Selesai</span>
                     </div>
                   </Link>
@@ -54,7 +55,18 @@
             <div class="my-5">
               <h1>{{ currentLesson?.title || 'Pilih Pelajaran' }}</h1>
               <div class="lead">
-                <div v-if="currentLesson">
+                <!-- Jika pelajaran tidak dapat diakses (premium dan belum dibeli) -->
+                <div v-if="lessonUnavailable">
+                  <div class="alert alert-warning d-flex align-items-center">
+                    <i class="fas fa-lock fa-2x me-3"></i>
+                    <div>
+                      Anda dapat membaca buku ini jika Anda memiliki akses. Silakan lakukan pembelian kursus ini untuk mengaksesnya.
+                    </div>
+                  </div>
+                  <a :href="`/`" class="btn btn-warning">Beli Kursus</a>
+                </div>
+                <!-- Jika pelajaran tersedia -->
+                <div v-else-if="currentLesson">
                   <div v-if="currentLesson.type === 'text'" v-html="currentLesson.content"></div>
                   <div v-else-if="currentLesson.type === 'video'">
                     <iframe
@@ -68,13 +80,13 @@
                   </div>
                   <div class="mt-4">
                     <button
-                      v-if="!progress[currentLesson.id]"
+                      v-if="!progress[currentLesson.id] && hasAccessToCourse"
                       class="btn btn-primary"
                       @click="markAsComplete"
                     >
                       Tandai sebagai Selesai
                     </button>
-                    <span v-else class="badge bg-success">Pelajaran Selesai</span>
+                    <span v-else-if="progress[currentLesson.id]" class="badge bg-success">Pelajaran Selesai</span>
                   </div>
                 </div>
                 <div v-else>
@@ -118,6 +130,14 @@ export default {
       type: Object,
       default: () => ({}),
     },
+    lessonUnavailable: {
+      type: Boolean,
+      default: false,
+    },
+    hasAccessToCourse: {
+      type: Boolean,
+      default: false,
+    },
   },
   setup(props) {
     const currentLesson = ref(props.selectedLesson);
@@ -135,7 +155,6 @@ export default {
       currentLesson.value = firstLesson.value;
     }
 
-    // Auto highlight saat mount dan setiap update
     const highlightCode = () => {
       setTimeout(() => {
         if (window.Prism) {
@@ -159,7 +178,6 @@ export default {
       if (!videoUrl) return '';
       const videoId = videoUrl.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i);
       if (videoId) {
-        // Tambahkan parameter untuk optimasi loading
         return `https://www.youtube.com/embed/${videoId[1]}?rel=0&modestbranding=1&showinfo=0`;
       }
       return videoUrl;

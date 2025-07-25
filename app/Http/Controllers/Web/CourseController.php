@@ -17,7 +17,7 @@ class CourseController extends Controller
         $course = Course::with([
             'user',
             'modules.lessons' => function ($query) {
-                $query->select(['id', 'module_id', 'order'])
+                $query->select(['id', 'module_id', 'order', 'title', 'is_free'])
                     ->orderBy('order', 'asc');
             },
             'reviews.user'
