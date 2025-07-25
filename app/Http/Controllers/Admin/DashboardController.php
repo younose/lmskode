@@ -17,18 +17,12 @@ class DashboardController extends Controller
      */
     public function __invoke(Request $request)
     {
-        // Hitung total users dengan transaksi success
         $totalUsersWithSuccessTransaction = User::whereHas('transactions', function ($query) {
             $query->where('status', 'success');
         })->count();
-
-        // Hitung total courses
         $totalCourses = Course::count();
 
-        // Hitung total reviews
         $totalReviews = Review::count();
-
-        // Hitung total posts
         $totalPosts = Post::count();
 
         return inertia('Admin/Dashboard/Index', [

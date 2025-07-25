@@ -24,7 +24,6 @@ class ProfileController extends Controller
                 'id' => $user->id,
                 'name' => $user->name,
                 'email' => $user->email,
-                // ✅ Hapus Storage::url() karena accessor sudah menanganinya
                 'avatar' => $user->avatar,
                 'bio' => $user->bio,
                 'email_verified_at' => $user->email_verified_at ? $user->email_verified_at->format('d M Y H:i') : null,
@@ -46,19 +45,19 @@ class ProfileController extends Controller
             'avatar' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
-        // ✅ HANYA update avatar jika ada file yang diupload
+
         if ($request->hasFile('avatar')) {
-            // Hapus file lama
+
             if ($user->getRawOriginal('avatar') && Storage::disk('public')->exists('avatars/' . $user->getRawOriginal('avatar'))) {
                 Storage::disk('public')->delete('avatars/' . $user->getRawOriginal('avatar'));
             }
 
-            // Simpan avatar baru
+
             $filename = $request->file('avatar')->hashName();
             $request->file('avatar')->storeAs('avatars', $filename, 'public');
             $validated['avatar'] = $filename;
         } else {
-            // ✅ Hapus avatar dari array validated jika tidak ada file baru
+
             unset($validated['avatar']);
         }
 

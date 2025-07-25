@@ -59,7 +59,7 @@ class ModuleController extends Controller
 
     public function update($courseId, $id, Request $request)
     {
-        $this->getCourse($courseId); // validasi keberadaan course
+        $this->getCourse($courseId);
         $module = Module::findOrFail($id);
 
         $validated = $request->validate([
@@ -73,7 +73,7 @@ class ModuleController extends Controller
 
     public function destroy($courseId, $id)
     {
-        $this->getCourse($courseId); // validasi keberadaan course
+        $this->getCourse($courseId);
         $module = Module::findOrFail($id);
         $module->delete();
 

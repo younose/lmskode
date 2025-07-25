@@ -1,4 +1,5 @@
 <template>
+<Web>
   <section class="py-5">
     <div class="container">
       <div class="row g-4">
@@ -70,6 +71,7 @@
       </div>
     </div>
   </section>
+  </Web>
 </template>
 
 <script setup>
@@ -77,6 +79,7 @@ import { watch, onBeforeUnmount } from 'vue';
 import { useForm } from '@inertiajs/vue3';
 import Swal from 'sweetalert2';
 import { router, usePage } from '@inertiajs/vue3';
+import Web from '../../Layouts/Web.vue';
 
 const props = defineProps({
   cartItems: { type: Array, default: () => [] },

@@ -14,7 +14,7 @@
                     <i class="fas fa-star me-2"></i>{{ averageRating }}/5.0
                   </li>
                   <li class="list-inline-item fw-light h6 me-3 mb-1 mb-sm-0">
-                    <i class="fas fa-user-graduate me-2"></i>12 Enrolled
+                    <i class="fas fa-user-graduate me-2"></i>{{ enrolledCount }} Enrolled
                   </li>
                   <li class="list-inline-item fw-light h6 me-3 mb-1 mb-sm-0">
                     <i class="fas fa-signal me-2"></i>{{ course.level }}
@@ -204,6 +204,34 @@
                 </div>
               </div>
               <!-- Reviews END -->
+
+              <!-- Tambahan: Section untuk tampilkan user yang sudah membeli (Enrolled Users) -->
+              <div class="col-12 mt-4">
+                <div class="card border rounded-3">
+                  <div class="card-header border-bottom">
+                    <h3 class="mb-0">User yang Sudah Membeli Kursus</h3>
+                  </div>
+                  <div class="card-body">
+                    <div v-if="enrolledUsers.length > 0">
+                      <ul class="list-group list-group-flush">
+                        <li v-for="user in enrolledUsers" :key="user.id" class="list-group-item d-flex align-items-center">
+                          <img
+                            class="avatar-img rounded-circle me-3"
+                            :src="user.avatar || 'assets/images/avatar/default.jpg'"
+                            alt="avatar"
+                            style="width: 40px; height: 40px;"
+                          />
+                          <h6 class="mb-0">{{ user.name }}</h6>
+                        </li>
+                      </ul>
+                    </div>
+                    <div v-else class="alert alert-info">
+                      Belum ada user yang membeli kursus ini.
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Enrolled Users END -->
             </div>
           </div>
           <!-- Main content END -->
@@ -313,6 +341,8 @@ const props = defineProps({
   canReview: Boolean,
   averageRating: Number,
   hasPurchased: Boolean,
+  enrolledCount: Number, // Tambahan prop untuk jumlah enrolled
+  enrolledUsers: Array, // Tambahan prop untuk daftar user
 });
 
 const auth = usePage().props.auth;

@@ -54,12 +54,10 @@ class TagController extends Controller
             'name' => $request->input('name'),
             'slug' => Str::slug($request->input('name'), '-')
         ]);
-
         if ($tag) {
-            //redirect dengan pesan sukses
             return redirect()->route('admin.tags.index');
         } else {
-            //redirect dengan pesan error
+
             return redirect()->route('admin.tags.index');
         }
     }
@@ -89,8 +87,6 @@ class TagController extends Controller
         $request->validate([
             'name' => 'required|unique:tags,name,' . $tag->id
         ]);
-
-
         $tag = Tag::findOrFail($tag->id);
         $tag->update([
             'name' => $request->input('name'),
@@ -98,10 +94,10 @@ class TagController extends Controller
         ]);
 
         if ($tag) {
-            //redirect dengan pesan sukses
+
             return redirect()->route('admin.tags.index');
         } else {
-            //redirect dengan pesan error
+
             return redirect()->route('admin.tags.index');
         }
     }

@@ -57,20 +57,19 @@ class PostController extends Controller
             'content' => 'required',
         ]);
 
-        // Upload image
+
         $image = $request->file('image');
         $image->storeAs('posts', $image->hashName(), 'public');
 
-        // Buat post dengan user_id dari user yang sedang login
         $post = Post::create([
-            'user_id'     => auth()->id(), // ← Tambahkan ini
+            'user_id'     => auth()->id(),
             'image'       => $image->hashName(),
             'title'       => $request->input('title'),
             'slug'        => Str::slug($request->input('title'), '-'),
             'content'     => $request->input('content'),
         ]);
 
-        // Assign tags
+
         $post->tags()->attach($request->input('tags'));
 
         return redirect()->route('admin.posts.index');
@@ -87,7 +86,6 @@ class PostController extends Controller
     {
         $tags = Tag::latest()->get();
 
-        // Load tags relationship untuk post
         $post->load('tags');
 
         return Inertia::render('Admin/Posts/Edit', [
@@ -118,11 +116,8 @@ class PostController extends Controller
                 'content'     => $request->input('content')
             ]);
         } else {
-
-            //remove old image
             Storage::disk('public')->delete('posts/' . basename($post->image));
 
-            //upload new image
             $image = $request->file('image');
             $image->storeAs('posts', $image->hashName(), 'public');
 
@@ -135,14 +130,13 @@ class PostController extends Controller
             ]);
         }
 
-        //assign tags
         $post->tags()->sync($request->input('tags'));
 
         if ($post) {
-            //redirect dengan pesan sukses
+
             return redirect()->route('admin.posts.index');
         } else {
-            //redirect dengan pesan error
+
             return redirect()->route('admin.posts.index');
         }
     }

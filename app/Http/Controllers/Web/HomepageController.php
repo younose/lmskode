@@ -23,10 +23,9 @@ class HomepageController extends Controller
             })
             ->groupBy('category_id');
 
-        // Ambil artikel terbaru
         $articles = Post::latest()
             ->take(6)
-            ->with('author')  // Mengambil data relasi 'author'
+            ->with('author')
             ->get();
 
         return inertia('Web/Homepage', [

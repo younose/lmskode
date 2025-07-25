@@ -10,10 +10,8 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        // Mengambil user yang sedang login
         $user = \Illuminate\Support\Facades\Auth::user();
 
-        // Menghitung jumlah course yang sudah dibeli dengan status success
         $totalCourses = DB::table('transactions')
             ->join('transaction_details', 'transactions.id', '=', 'transaction_details.transaction_id')
             ->where('transactions.user_id', $user->id)
